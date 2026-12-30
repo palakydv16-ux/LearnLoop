@@ -8,6 +8,23 @@ LearnLoop is a full-stack **MERN** educational platform featuring a refined Dark
 
 ---
 
+## Live Demo
+
+[![Live on Vercel](https://img.shields.io/badge/Live%20Demo-Vercel-6941A5?style=for-the-badge&logo=vercel&logoColor=white)](https://learn-loop-coral.vercel.app/)
+[![Backend API on Render](https://img.shields.io/badge/Backend%20API-Render-24143D?style=for-the-badge&logo=render&logoColor=white)](https://learnloop-8n9u.onrender.com/api/health)
+
+**[Open Live Application → https://learn-loop-coral.vercel.app/](https://learn-loop-coral.vercel.app/)**
+
+| Service | URL |
+| --- | --- |
+| **Live Application (Frontend)** | https://learn-loop-coral.vercel.app/ |
+| **Backend API** | https://learnloop-8n9u.onrender.com |
+| **API Health Check** | https://learnloop-8n9u.onrender.com/api/health |
+
+> *Note: The backend is hosted on Render and may take a few seconds to wake up on the first request after inactivity.*
+
+---
+
 ## Key Features
 
 - **Landing Page & Auth System**: SaaS landing page, registration, login, show/hide password, password strength meter, remember me, logout, JWT authentication, `bcryptjs` hashing (cost 12), and SMTP-aware password reset guard (`503` when SMTP is unconfigured).
