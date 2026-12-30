@@ -1,83 +1,4 @@
-import { env, isGeminiConfigured } from '../config/env.js';
-
-function createConfigError() {
-  const err = new Error(
-    'Loop AI is not configured yet. Please add a valid GEMINI_API_KEY in server/.env and restart the server.'
-  );
-  err.statusCode = 503;
-  err.code = 'GEMINI_NOT_CONFIGURED';
-  return err;
-}
-
-function extractJsonBlock(text) {
-  const trimmed = String(text || '').trim();
-  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
-  const candidate = fenced ? fenced[1].trim() : trimmed;
-  try {
-    return JSON.parse(candidate);
-  } catch {
-    const firstBrace = candidate.indexOf('{');
-    const lastBrace = candidate.lastIndexOf('}');
-    if (firstBrace !== -1 && lastBrace > firstBrace) {
-      return JSON.parse(candidate.slice(firstBrace, lastBrace + 1));
-    }
-    throw new Error('AI returned malformed JSON.');
-  }
-}
-
-async function callGemini({ contents, systemInstruction, temperature = 0.6, jsonMode = false }) {
-  if (!isGeminiConfigured()) {
-    throw createConfigError();
-  }
-
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    env.geminiModel
-  )}:generateContent?key=${encodeURIComponent(env.geminiApiKey)}`;
-
-  const payload = {
-    contents,
-    generationConfig: {
-      temperature,
-      ...(jsonMode ? { responseMimeType: 'application/json' } : {}),
-    },
-  };
-
-  if (systemInstruction) {
-    payload.systemInstruction = {
-      parts: [{ text: systemInstruction }],
-    };
-  }
-
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-
-  if (!response.ok) {
-    const errBody = await response.text().catch(() => '');
-    const err = new Error(
-      `Gemini API error (${response.status}): ${errBody.slice(0, 220) || response.statusText}`
-    );
-    err.statusCode = response.status === 429 ? 429 : 502;
-    throw err;
-  }
-
-  const data = await response.json();
-  const text =
-    data?.candidates?.[0]?.content?.parts
-      ?.map((p) => p.text || '')
-      .join('')
-      .trim() || '';
-
-  if (!text) {
-    const err = new Error('Loop AI received an empty response from Gemini. Please try again.');
-    err.statusCode = 502;
-    throw err;
-  }
-
-  return text;
-}
+import { callGemini, extractJsonSafe } from './geminiClient.js';
 
 export function isStudyPlanIntent(message = '') {
   const lower = message.toLowerCase();
@@ -107,7 +28,8 @@ ${studentContext ? `\nStudent Progress Context:\n${studentContext}` : ''}`;
     parts: [{ text: String(m.content || '') }],
   }));
 
-  return callGemini({ contents, systemInstruction, temperature: 0.65 });
+  const { text } = await callGemini({ contents, systemInstruction, temperature: 0.65 });
+  return text;
 }
 
 /**
@@ -149,14 +71,14 @@ Rules:
 - If the request is extremely vague (missing both subject and topics/goals), set needsClarification to true with a short helpful clarificationQuestion and return an empty days array.
 ${studentContext ? `\nStudent Context:\n${studentContext}` : ''}`;
 
-  const raw = await callGemini({
+  const { text: raw } = await callGemini({
     contents: [{ role: 'user', parts: [{ text: request }] }],
     systemInstruction,
     temperature: 0.4,
     jsonMode: true,
   });
 
-  const parsed = extractJsonBlock(raw);
+  const parsed = extractJsonSafe(raw);
 
   if (parsed.needsClarification) {
     return {
@@ -210,7 +132,8 @@ ${studentContext ? `\nStudent Context:\n${studentContext}` : ''}`;
  * Generates validated structured MCQs via Gemini.
  */
 export async function generateQuizQuestions({ subject, topic, difficulty = 'Medium', numQuestions = 5 }) {
-  const count = [5, 10, 15].includes(Number(numQuestions)) ? Number(numQuestions) : 5;
+  const parsedCount = Number(numQuestions);
+  const count = Number.isInteger(parsedCount) ? Math.min(30, Math.max(1, parsedCount)) : 5;
   const diff = ['Easy', 'Medium', 'Hard'].includes(difficulty) ? difficulty : 'Medium';
 
   const systemInstruction = `You are an expert educator generating high-quality multiple-choice quiz questions for LearnLoop.
@@ -236,14 +159,14 @@ Rules:
 
   const prompt = `Create a ${diff} quiz on Subject: "${subject}", Topic: "${topic}" with exactly ${count} questions.`;
 
-  const raw = await callGemini({
+  const { text: raw } = await callGemini({
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
     systemInstruction,
     temperature: 0.5,
     jsonMode: true,
   });
 
-  const parsed = extractJsonBlock(raw);
+  const parsed = extractJsonSafe(raw);
   const rawQuestions = Array.isArray(parsed.questions) ? parsed.questions : [];
 
   const validatedQuestions = rawQuestions
