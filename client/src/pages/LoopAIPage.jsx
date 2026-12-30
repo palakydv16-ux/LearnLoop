@@ -43,7 +43,7 @@ function renderFormattedText(text = '') {
       }
       if (part.startsWith('`') && part.endsWith('`')) {
         return (
-          <code key={pIdx} className="px-1.5 py-0.5 rounded bg-[#EFE8FA] text-[#4C2A85] text-xs font-mono">
+          <code key={pIdx} className="px-1.5 py-0.5 rounded bg-[#D6BFFF] text-[#382451] text-xs font-mono">
             {part.slice(1, -1)}
           </code>
         );
@@ -255,8 +255,8 @@ export function LoopAIPage() {
                   onKeyDown={(e) => e.key === 'Enter' && openChat(c._id)}
                   className={`group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl cursor-pointer transition ${
                     activeChatId === c._id
-                      ? 'bg-[#EFE8FA] text-[#24143D] font-semibold'
-                      : 'hover:bg-[#FAF8FD] text-[#4E3B6E]'
+                      ? 'bg-[#D6BFFF] text-[#24143D] font-semibold'
+                      : 'hover:bg-[#F5F1FA] text-[#382451]'
                   }`}
                 >
                   <span className="text-xs truncate flex-1">{c.title}</span>
@@ -277,7 +277,7 @@ export function LoopAIPage() {
         {/* Right: Main Chat Workspace */}
         <section className="lg:col-span-9 ll-card flex flex-col overflow-hidden max-h-[calc(100vh-11rem)]">
           {/* Header */}
-          <div className="px-5 py-3.5 border-b border-[#EFE8FA] bg-[#FAF8FD] flex items-center justify-between gap-3">
+          <div className="px-5 py-3.5 border-b border-[#D6BFFF] bg-[#F5F1FA] flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 flex items-center justify-center">
                 <LoopMascot
@@ -290,7 +290,7 @@ export function LoopAIPage() {
                 <h1 className="font-display font-extrabold text-base text-[#24143D] flex items-center gap-1.5">
                   Loop AI Studio <Sparkles className="w-4 h-4 text-[#6941A5]" />
                 </h1>
-                <p className="text-[11px] text-[#6B5A87]">
+                <p className="text-[11px] text-[#5A467A]">
                   {sending
                     ? 'Thinking through your question...'
                     : aiStatus.configured
@@ -304,7 +304,7 @@ export function LoopAIPage() {
               <button
                 type="button"
                 onClick={handleClearChat}
-                className="text-xs font-semibold text-[#6B5A87] hover:text-rose-600 px-3 py-1.5 rounded-lg hover:bg-rose-50 transition"
+                className="text-xs font-semibold text-[#5A467A] hover:text-rose-600 px-3 py-1.5 rounded-lg hover:bg-rose-50 transition"
               >
                 Clear Chat
               </button>
@@ -312,16 +312,16 @@ export function LoopAIPage() {
           </div>
 
           {/* Messages area */}
-          <div className="flex-1 overflow-y-auto p-5 space-y-5">
+          <div className="flex-1 overflow-y-auto p-5 space-y-5 min-h-0">
             {messages.length === 0 ? (
-              <div className="h-full flex flex-col items-center justify-center text-center py-6">
-                <LoopMascot size={150} state="waving" />
-                <h2 className="mt-3 font-display text-2xl font-extrabold text-[#24143D]">
-                  Hi! I’m Loop AI
+              <div className="min-h-full flex flex-col items-center justify-center text-center py-6 px-2">
+                <LoopMascot size={116} state="idle" />
+                <h2 className="mt-3 font-display text-xl font-bold text-[#24143D]">
+                  Hi, I’m Loop AI
                 </h2>
-                <p className="mt-2 text-sm text-[#5A467A] max-w-md">
-                  Ask any academic doubt, walk through code step by step, or ask me to build a
-                  day-wise study plan and save it straight to your Learning Goals.
+                <p className="mt-1.5 text-sm text-[#5A467A] max-w-md">
+                  Ask academic doubts, walk through code step by step, or request a day-wise study
+                  plan and save every task directly into your Learning Goals.
                 </p>
 
                 <div className="mt-6 grid sm:grid-cols-2 gap-2.5 max-w-2xl w-full">
@@ -330,7 +330,7 @@ export function LoopAIPage() {
                       key={prompt}
                       type="button"
                       onClick={() => handleSend(prompt)}
-                      className="text-left text-xs font-medium p-3.5 rounded-2xl bg-[#F5F1FA] hover:bg-[#EAE0FA] border border-[#E2D4F6] text-[#382451] transition"
+                      className="text-left text-xs font-medium p-3.5 rounded-xl bg-[#F5F1FA] hover:bg-[#D6BFFF] border border-[#EAE1F7] text-[#24143D] transition"
                     >
                       {prompt}
                     </button>
@@ -355,7 +355,7 @@ export function LoopAIPage() {
                     className={`max-w-[85%] space-y-3 ${
                       msg.role === 'user'
                         ? 'rounded-2xl rounded-tr-sm bg-[#24143D] text-white px-4 py-3 text-sm'
-                        : 'rounded-2xl rounded-tl-sm bg-[#F8F5FD] border border-[#E2D4F6] text-[#24143D] px-4 py-3 text-sm leading-relaxed'
+                        : 'rounded-2xl rounded-tl-sm bg-[#F5F1FA] border border-[#E2D4F6] text-[#24143D] px-4 py-3 text-sm leading-relaxed'
                     }`}
                   >
                     <div className="space-y-1.5">
@@ -365,9 +365,9 @@ export function LoopAIPage() {
                     {/* Interactive Study Plan Card */}
                     {msg.planData && (
                       <div className="mt-3 rounded-2xl bg-white border border-[#D6BFFF] p-4 shadow-sm">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#EFE8FA]">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D6BFFF]">
                           <div>
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#EFE8FA] text-[#6941A5]">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#D6BFFF] text-[#6941A5]">
                               <Calendar className="w-3 h-3" /> {msg.planData.durationDays}-Day Plan
                             </span>
                             <h3 className="font-display font-bold text-base text-[#24143D] mt-1">
@@ -397,18 +397,18 @@ export function LoopAIPage() {
 
                         <div className="mt-3 grid sm:grid-cols-2 gap-3 max-h-80 overflow-y-auto pr-1">
                           {(msg.planData.days || []).map((day) => (
-                            <div key={day.dayNumber} className="p-3 rounded-xl bg-[#FAF8FD] border border-[#EFE8FA]">
+                            <div key={day.dayNumber} className="p-3 rounded-xl bg-[#F5F1FA] border border-[#D6BFFF]">
                               <p className="text-xs font-extrabold text-[#6941A5]">
                                 Day {day.dayNumber}: {day.title}
                               </p>
                               {day.focus && (
-                                <p className="text-[11px] text-[#6B5A87] mb-2">{day.focus}</p>
+                                <p className="text-[11px] text-[#5A467A] mb-2">{day.focus}</p>
                               )}
                               <ul className="space-y-1.5">
                                 {(day.tasks || []).map((t, tIdx) => (
                                   <li key={tIdx} className="text-[11px] text-[#24143D] flex items-start justify-between gap-2">
                                     <span>• {t.title}</span>
-                                    <span className="shrink-0 inline-flex items-center gap-0.5 text-[#73638D]">
+                                    <span className="shrink-0 inline-flex items-center gap-0.5 text-[#5A467A]">
                                       <Clock className="w-3 h-3" /> {t.durationMinutes}m
                                     </span>
                                   </li>
@@ -429,7 +429,7 @@ export function LoopAIPage() {
                 <div className="w-9 h-9 rounded-full bg-[#F5F1FA] border border-[#E2D4F6] flex items-center justify-center">
                   <Sparkles className="w-4 h-4 text-[#6941A5]" />
                 </div>
-                <div className="px-4 py-3 rounded-2xl bg-[#F8F5FD] border border-[#E2D4F6] flex items-center gap-1.5">
+                <div className="px-4 py-3 rounded-2xl bg-[#F5F1FA] border border-[#E2D4F6] flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-[#6941A5] ll-typing-dot" />
                   <span className="w-2 h-2 rounded-full bg-[#6941A5] ll-typing-dot" />
                   <span className="w-2 h-2 rounded-full bg-[#6941A5] ll-typing-dot" />
@@ -445,7 +445,7 @@ export function LoopAIPage() {
               e.preventDefault();
               handleSend();
             }}
-            className="p-4 border-t border-[#EFE8FA] bg-white flex items-center gap-2.5"
+            className="p-4 border-t border-[#D6BFFF] bg-white flex items-center gap-2.5"
           >
             <input
               type="text"

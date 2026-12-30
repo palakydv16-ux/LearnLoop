@@ -91,7 +91,7 @@ export function ProfilePage() {
   };
 
   if (loading) {
-    return <div className="h-80 rounded-2xl bg-[#EFE8FA] animate-pulse" />;
+    return <div className="h-80 rounded-2xl bg-[#D6BFFF] animate-pulse" />;
   }
 
   const user = profile?.user;
@@ -144,7 +144,7 @@ export function ProfilePage() {
             {editing ? (
               <form onSubmit={handleSave} className="space-y-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#6B5A87] mb-1">Full Name</label>
+                  <label className="block text-xs font-bold text-[#5A467A] mb-1">Full Name</label>
                   <input
                     type="text"
                     value={form.name}
@@ -154,7 +154,7 @@ export function ProfilePage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#6B5A87] mb-1">Bio</label>
+                  <label className="block text-xs font-bold text-[#5A467A] mb-1">Bio</label>
                   <textarea
                     rows={3}
                     value={form.bio}
@@ -187,7 +187,7 @@ export function ProfilePage() {
                     <h1 className="font-display text-2xl font-extrabold text-[#24143D]">
                       {user?.name}
                     </h1>
-                    <p className="text-sm text-[#6B5A87] flex items-center gap-1.5 mt-1">
+                    <p className="text-sm text-[#5A467A] flex items-center gap-1.5 mt-1">
                       <Mail className="w-4 h-4 text-[#6941A5]" /> {user?.email}
                     </p>
                   </div>
@@ -207,7 +207,7 @@ export function ProfilePage() {
                     </Link>
                   </div>
                 </div>
-                <p className="mt-4 text-sm text-[#4E3B6E] leading-relaxed">
+                <p className="mt-4 text-sm text-[#382451] leading-relaxed">
                   {user?.bio || 'No bio added yet. Click Edit Profile to share what you are learning!'}
                 </p>
               </>
@@ -223,28 +223,28 @@ export function ProfilePage() {
           <p className="font-display text-2xl font-extrabold text-[#24143D]">
             {user?.currentStreak || 0}d
           </p>
-          <p className="text-xs text-[#73638D]">Current Streak</p>
+          <p className="text-xs text-[#5A467A]">Current Streak</p>
         </div>
         <div className="ll-card p-4 text-center">
           <Trophy className="w-5 h-5 text-[#6941A5] mx-auto mb-1" />
           <p className="font-display text-2xl font-extrabold text-[#24143D]">
             {user?.longestStreak || 0}d
           </p>
-          <p className="text-xs text-[#73638D]">Longest Streak</p>
+          <p className="text-xs text-[#5A467A]">Longest Streak</p>
         </div>
         <div className="ll-card p-4 text-center">
           <HelpCircle className="w-5 h-5 text-indigo-600 mx-auto mb-1" />
           <p className="font-display text-2xl font-extrabold text-[#24143D]">
             {stats.totalQuizzes || 0}
           </p>
-          <p className="text-xs text-[#73638D]">Quizzes Completed</p>
+          <p className="text-xs text-[#5A467A]">Quizzes Completed</p>
         </div>
         <div className="ll-card p-4 text-center">
           <Award className="w-5 h-5 text-amber-600 mx-auto mb-1" />
           <p className="font-display text-2xl font-extrabold text-[#24143D]">
             {stats.earnedBadges || 0}
           </p>
-          <p className="text-xs text-[#73638D]">Claimed Badges</p>
+          <p className="text-xs text-[#5A467A]">Claimed Badges</p>
         </div>
       </div>
 
@@ -257,7 +257,7 @@ export function ProfilePage() {
           </Link>
         </div>
         {badges.length === 0 ? (
-          <p className="text-sm text-[#73638D] py-6 text-center">
+          <p className="text-sm text-[#5A467A] py-6 text-center">
             No badges unlocked yet. Complete your first learning activity!
           </p>
         ) : (

@@ -35,7 +35,7 @@ export function QuizResultPage() {
   if (!result) {
     return (
       <div className="ll-card p-10 text-center">
-        <p className="text-sm text-[#6B5A87]">Result not found.</p>
+        <p className="text-sm text-[#5A467A]">Result not found.</p>
         <Link to="/app/quizzes" className="mt-4 inline-flex ll-btn-primary px-5 py-2.5 text-sm">
           Back to Quizzes
         </Link>
@@ -136,7 +136,7 @@ export function QuizResultPage() {
               {item.options.map((opt, idx) => {
                 const isCorrect = idx === item.correctIndex;
                 const isPicked = idx === item.selectedIndex;
-                let cls = 'bg-[#FAF8FD] border-[#EFE8FA] text-[#4E3B6E]';
+                let cls = 'bg-[#F5F1FA] border-[#D6BFFF] text-[#382451]';
                 if (isCorrect) cls = 'bg-emerald-50 border-emerald-300 text-emerald-900 font-semibold';
                 else if (isPicked && !isCorrect) cls = 'bg-rose-50 border-rose-300 text-rose-900 font-semibold';
                 return (

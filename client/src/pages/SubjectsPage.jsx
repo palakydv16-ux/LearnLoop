@@ -196,7 +196,7 @@ export function SubjectsPage() {
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#24143D]">
             My Subjects
           </h1>
-          <p className="text-sm text-[#6B5A87] mt-1">
+          <p className="text-sm text-[#5A467A] mt-1">
             Organize your courses, add topics, and track your completion progress.
           </p>
         </div>
@@ -210,14 +210,14 @@ export function SubjectsPage() {
       </div>
 
       {loading ? (
-        <div className="h-64 rounded-2xl bg-[#EFE8FA] animate-pulse" />
+        <div className="h-64 rounded-2xl bg-[#D6BFFF] animate-pulse" />
       ) : subjects.length === 0 ? (
         <div className="ll-card p-12 text-center">
           <div className="w-16 h-16 rounded-2xl bg-[#F5F1FA] text-[#6941A5] flex items-center justify-center mx-auto mb-4">
             <BookOpen className="w-8 h-8" />
           </div>
           <h2 className="font-display text-xl font-bold text-[#24143D]">No subjects yet</h2>
-          <p className="text-sm text-[#6B5A87] mt-2 max-w-md mx-auto">
+          <p className="text-sm text-[#5A467A] mt-2 max-w-md mx-auto">
             Add subjects like Data Structures, Operating Systems, DBMS, Computer Networks, or Mathematics to begin tracking topics.
           </p>
           <button
@@ -257,12 +257,12 @@ export function SubjectsPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <h3 className="text-sm font-bold text-[#24143D] truncate">{sub.name}</h3>
-                      <p className="text-xs text-[#73638D]">
+                      <p className="text-xs text-[#5A467A]">
                         {sub.completedTopics}/{sub.totalTopics} topics · {sub.progress}%
                       </p>
                     </div>
                   </div>
-                  <div className="mt-3 h-1.5 rounded-full bg-[#EFE8FA] overflow-hidden">
+                  <div className="mt-3 h-1.5 rounded-full bg-[#D6BFFF] overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-300"
                       style={{ width: `${sub.progress}%`, backgroundColor: sub.color || '#6941A5' }}
@@ -276,7 +276,7 @@ export function SubjectsPage() {
           {/* Active subject topics panel */}
           {activeSubject && (
             <div className="lg:col-span-8 ll-card p-6">
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#EFE8FA]">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#D6BFFF]">
                 <div className="flex items-start gap-4">
                   <div
                     className="w-12 h-12 rounded-2xl text-white flex items-center justify-center shrink-0 shadow-sm"
@@ -289,10 +289,10 @@ export function SubjectsPage() {
                       {activeSubject.name}
                     </h2>
                     {activeSubject.description && (
-                      <p className="text-sm text-[#6B5A87] mt-1">{activeSubject.description}</p>
+                      <p className="text-sm text-[#5A467A] mt-1">{activeSubject.description}</p>
                     )}
                     <div className="mt-3 flex items-center gap-3">
-                      <div className="w-44 h-2 rounded-full bg-[#EFE8FA] overflow-hidden">
+                      <div className="w-44 h-2 rounded-full bg-[#D6BFFF] overflow-hidden">
                         <div
                           className="h-full rounded-full transition-all duration-500"
                           style={{
@@ -355,14 +355,14 @@ export function SubjectsPage() {
               {/* Topic List */}
               <div className="mt-6 space-y-2.5">
                 {activeSubject.topics?.length === 0 ? (
-                  <p className="text-sm text-[#73638D] text-center py-8 bg-[#FAF8FD] rounded-2xl border border-dashed border-[#DFD4F0]">
+                  <p className="text-sm text-[#5A467A] text-center py-8 bg-[#F5F1FA] rounded-2xl border border-dashed border-[#DFD4F0]">
                     No topics added yet. Add your first topic above to start tracking progress!
                   </p>
                 ) : (
                   activeSubject.topics.map((topic) => (
                     <div
                       key={topic._id}
-                      className="p-3.5 rounded-xl border border-[#EFE8FA] bg-[#FAF8FD] hover:border-[#D6BFFF] transition"
+                      className="p-3.5 rounded-xl border border-[#D6BFFF] bg-[#F5F1FA] hover:border-[#D6BFFF] transition"
                     >
                       {editingTopicId === topic._id ? (
                         <div className="space-y-2">
@@ -423,7 +423,7 @@ export function SubjectsPage() {
                               {topic.title}
                             </p>
                             {topic.notes && (
-                              <p className="text-xs text-[#6B5A87] mt-0.5">{topic.notes}</p>
+                              <p className="text-xs text-[#5A467A] mt-0.5">{topic.notes}</p>
                             )}
                           </div>
                           <div className="flex items-center gap-1 shrink-0">
@@ -436,7 +436,7 @@ export function SubjectsPage() {
                                   notes: topic.notes || '',
                                 });
                               }}
-                              className="p-1.5 rounded-lg text-[#6B5A87] hover:bg-[#EFE8FA]"
+                              className="p-1.5 rounded-lg text-[#5A467A] hover:bg-[#D6BFFF]"
                               title="Edit topic"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
@@ -547,7 +547,7 @@ export function SubjectsPage() {
                         className={`p-2.5 rounded-xl border flex items-center justify-center transition ${
                           subjectForm.icon === ic
                             ? 'bg-[#6941A5] border-[#6941A5] text-white'
-                            : 'bg-[#FAF8FD] border-[#EAE1F7] text-[#382451] hover:border-[#6941A5]'
+                            : 'bg-[#F5F1FA] border-[#EAE1F7] text-[#382451] hover:border-[#6941A5]'
                         }`}
                       >
                         <DynamicIcon name={ic} className="w-5 h-5" />

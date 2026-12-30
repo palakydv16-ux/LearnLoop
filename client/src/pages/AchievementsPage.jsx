@@ -84,7 +84,7 @@ export function AchievementsPage() {
       {loading ? (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="h-52 rounded-2xl bg-[#EFE8FA] animate-pulse" />
+            <div key={i} className="h-52 rounded-2xl bg-[#D6BFFF] animate-pulse" />
           ))}
         </div>
       ) : (
@@ -107,7 +107,7 @@ export function AchievementsPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div
                       className={`w-13 h-13 rounded-2xl flex items-center justify-center shadow-sm ${
-                        b.unlocked ? 'text-white' : 'bg-[#EFE8FA] text-[#8C7CA6]'
+                        b.unlocked ? 'text-white' : 'bg-[#D6BFFF] text-[#8C7CA6]'
                       }`}
                       style={b.unlocked ? { backgroundColor: b.color || '#6941A5' } : undefined}
                     >
@@ -123,7 +123,7 @@ export function AchievementsPage() {
                         <Sparkles className="w-3.5 h-3.5" /> Ready!
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F5F1FA] text-[#73638D] text-[11px] font-semibold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F5F1FA] text-[#5A467A] text-[11px] font-semibold">
                         <Lock className="w-3 h-3" /> Locked
                       </span>
                     )}
@@ -132,8 +132,8 @@ export function AchievementsPage() {
                   <h3 className="mt-4 font-display font-extrabold text-lg text-[#24143D]">
                     {b.title}
                   </h3>
-                  <p className="mt-1 text-xs text-[#6B5A87] leading-relaxed">{b.description}</p>
-                  <p className="mt-2 text-[11px] font-semibold text-[#4E3B6E]">
+                  <p className="mt-1 text-xs text-[#5A467A] leading-relaxed">{b.description}</p>
+                  <p className="mt-2 text-[11px] font-semibold text-[#382451]">
                     Condition: {b.conditionLabel}
                   </p>
                 </div>
@@ -155,13 +155,13 @@ export function AchievementsPage() {
                     </p>
                   ) : (
                     <div>
-                      <div className="flex justify-between text-[11px] font-semibold text-[#73638D] mb-1">
+                      <div className="flex justify-between text-[11px] font-semibold text-[#5A467A] mb-1">
                         <span>Progress</span>
                         <span>{pct}%</span>
                       </div>
-                      <div className="h-2 rounded-full bg-[#EFE8FA] overflow-hidden">
+                      <div className="h-2 rounded-full bg-[#D6BFFF] overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#9A72D9] transition-all"
+                          className="h-full rounded-full bg-[#6941A5] transition-all"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -201,7 +201,7 @@ export function AchievementsPage() {
                 <DynamicIcon name={revealBadge.icon} className="w-8 h-8" />
               </div>
 
-              <span className="inline-block mt-4 px-3 py-1 rounded-full bg-[#EFE8FA] text-[#6941A5] text-xs font-bold uppercase">
+              <span className="inline-block mt-4 px-3 py-1 rounded-full bg-[#D6BFFF] text-[#6941A5] text-xs font-bold uppercase">
                 Badge Claimed!
               </span>
               <h2 className="mt-2 font-display text-2xl font-extrabold text-[#24143D]">

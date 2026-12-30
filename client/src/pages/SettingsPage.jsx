@@ -73,13 +73,13 @@ export function SettingsPage() {
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#24143D]">
             Settings
           </h1>
-          <p className="text-sm text-[#6B5A87] mt-1">
+          <p className="text-sm text-[#5A467A] mt-1">
             Manage your profile preferences, timezone, and account security.
           </p>
         </div>
         <Link
           to="/app/profile"
-          className="px-4 py-2 rounded-xl bg-[#F5F1FA] text-[#6941A5] text-xs font-bold hover:bg-[#EAE0FA] inline-flex items-center gap-1.5"
+          className="px-4 py-2 rounded-xl bg-[#F5F1FA] text-[#6941A5] text-xs font-bold hover:bg-[#D6BFFF] inline-flex items-center gap-1.5"
         >
           <User className="w-4 h-4" /> View Profile
         </Link>
@@ -110,7 +110,7 @@ export function SettingsPage() {
               type="email"
               value={user?.email || ''}
               disabled
-              className="ll-input bg-[#F5F1FA] text-[#73638D] cursor-not-allowed"
+              className="ll-input bg-[#F5F1FA] text-[#5A467A] cursor-not-allowed"
             />
             <p className="text-[11px] text-[#8C7CA6] mt-1">
               Email changes require verification and are locked here for security.
@@ -211,7 +211,7 @@ export function SettingsPage() {
           <ShieldCheck className="w-5 h-5 text-[#6941A5] mt-0.5 shrink-0" />
           <div>
             <p className="text-sm font-bold text-[#24143D]">Active Session</p>
-            <p className="text-xs text-[#6B5A87]">
+            <p className="text-xs text-[#5A467A]">
               Signed in securely via JWT authentication. Sign out whenever you finish on a shared device.
             </p>
           </div>

@@ -24,7 +24,6 @@ export function ForgotPasswordPage() {
       setStatus({ type: 'error', message: 'Please enter a valid email address.' });
       return;
     }
-
     setSubmitting(true);
     try {
       const { data } = await api.post('/auth/forgot-password', { email: email.trim() });
@@ -37,72 +36,48 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F8F5FD] px-4 py-12">
+    <div className="min-h-screen flex items-center justify-center bg-[#F5F1FA] px-4 py-12">
       <div className="w-full max-w-md ll-card p-8">
         <Link to="/" className="inline-block mb-6">
-          <Logo size={34} />
+          <Logo size={32} />
         </Link>
 
-        <h1 className="font-display text-2xl font-extrabold text-[#24143D]">Reset your password</h1>
-        <p className="mt-2 text-sm text-[#5A467A]">
-          Enter your registered email address to request a password reset link.
+        <h1 className="font-display text-xl font-bold text-[#24143D]">Reset your password</h1>
+        <p className="mt-1.5 text-sm text-[#5A467A]">
+          Enter your registered email address to request a reset link.
         </p>
 
         {emailConfigured === false && (
-          <div className="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex gap-2.5 text-xs text-amber-900">
+          <div className="mt-4 p-3 rounded-lg bg-amber-50 border border-amber-200 flex gap-2 text-xs text-amber-900">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
             <span>
-              Email delivery (SMTP) is not configured on this server yet, so reset emails cannot be
-              sent until SMTP credentials are added to <code>server/.env</code>.
+              SMTP email delivery is not configured on this server yet. Add SMTP settings to <code>server/.env</code> to enable reset emails.
             </span>
           </div>
         )}
 
         {status && (
-          <div
-            className={`mt-4 p-3.5 rounded-xl border text-sm flex gap-2.5 ${
-              status.type === 'success'
-                ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                : 'bg-rose-50 border-rose-200 text-rose-700'
-            }`}
-          >
-            {status.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-            ) : (
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-            )}
+          <div className={`mt-4 p-3 rounded-lg border text-xs flex gap-2 ${status.type === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-700'}`}>
+            {status.type === 'success' ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <AlertCircle className="w-4 h-4 shrink-0" />}
             <span>{status.message}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label htmlFor="fp-email" className="block text-sm font-semibold text-[#24143D] mb-1.5">
-              Email address
-            </label>
+            <label htmlFor="fp-email" className="block text-xs font-semibold text-[#382451] mb-1.5">Email address</label>
             <div className="relative">
-              <Mail className="w-4.5 h-4.5 text-[#8C7CA6] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                id="fp-email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@example.com"
-                className="ll-input pl-10"
-              />
+              <Mail className="w-4 h-4 text-[#8C7CA6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input id="fp-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" className="ll-input pl-10" />
             </div>
           </div>
-
-          <button type="submit" disabled={submitting} className="w-full ll-btn-primary py-3 text-sm">
+          <button type="submit" disabled={submitting} className="w-full ll-btn-primary py-2.5 text-sm">
             {submitting ? 'Submitting...' : 'Request Reset Link'}
           </button>
         </form>
 
-        <Link
-          to="/login"
-          className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#6941A5] hover:underline"
-        >
-          <ArrowLeft className="w-4 h-4" /> Back to log in
+        <Link to="/login" className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#6941A5] hover:underline">
+          <ArrowLeft className="w-3.5 h-3.5" /> Back to sign in
         </Link>
       </div>
     </div>

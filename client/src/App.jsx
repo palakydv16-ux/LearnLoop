@@ -1,9 +1,20 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { MotionConfig } from 'framer-motion';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AppLayout } from './layouts/AppLayout';
+
+function PreviewEntry() {
+  const { enterPreviewMode } = useAuth();
+  const navigate = useNavigate();
+  useEffect(() => {
+    enterPreviewMode();
+    navigate('/app/dashboard', { replace: true });
+  }, [enterPreviewMode, navigate]);
+  return null;
+}
 
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
@@ -12,7 +23,10 @@ import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { SubjectsPage } from './pages/SubjectsPage';
-import { QuizzesPage } from './pages/QuizzesPage';
+import { AssessmentsPage } from './pages/AssessmentsPage';
+import { ExamPredictorPage } from './pages/ExamPredictorPage';
+import { AssessmentHistoryPage } from './pages/AssessmentHistoryPage';
+import { AssessmentReportPage } from './pages/AssessmentReportPage';
 import { QuizAttemptPage } from './pages/QuizAttemptPage';
 import { QuizResultPage } from './pages/QuizResultPage';
 import { GoalsPage } from './pages/GoalsPage';
@@ -32,7 +46,7 @@ export default function App() {
             toastOptions={{
               duration: 3400,
               style: {
-                borderRadius: '14px',
+                borderRadius: '10px',
                 background: '#24143D',
                 color: '#FFFFFF',
                 fontSize: '13px',
@@ -45,6 +59,7 @@ export default function App() {
           <Routes>
             {/* Public routes */}
             <Route path="/" element={<LandingPage />} />
+            <Route path="/preview" element={<PreviewEntry />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
@@ -62,7 +77,11 @@ export default function App() {
               <Route index element={<Navigate to="dashboard" replace />} />
               <Route path="dashboard" element={<DashboardPage />} />
               <Route path="subjects" element={<SubjectsPage />} />
-              <Route path="quizzes" element={<QuizzesPage />} />
+              <Route path="assessments" element={<AssessmentsPage />} />
+              <Route path="predictor" element={<ExamPredictorPage />} />
+              <Route path="assessment-history" element={<AssessmentHistoryPage />} />
+              <Route path="assessment-history/:id" element={<AssessmentReportPage />} />
+              <Route path="quizzes" element={<Navigate to="/app/assessments" replace />} />
               <Route path="quizzes/:id/attempt" element={<QuizAttemptPage />} />
               <Route path="quizzes/results/:resultId" element={<QuizResultPage />} />
               <Route path="goals" element={<GoalsPage />} />

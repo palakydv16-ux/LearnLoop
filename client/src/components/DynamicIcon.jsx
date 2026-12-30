@@ -55,8 +55,8 @@ export const SUBJECT_ICON_OPTIONS = [
 export const SUBJECT_COLOR_OPTIONS = [
   '#6941A5',
   '#4F46E5',
-  '#7C3AED',
-  '#9333EA',
+  '#583490',
+  '#523087',
   '#0D9488',
   '#2563EB',
   '#D97706',

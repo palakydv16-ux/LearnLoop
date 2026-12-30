@@ -160,7 +160,7 @@ export function GoalsPage() {
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#24143D]">
             Learning Goals & Study Plans
           </h1>
-          <p className="text-sm text-[#6B5A87] mt-1">
+          <p className="text-sm text-[#5A467A] mt-1">
             {completedCount}/{goals.length} total tasks completed · Manage daily goals and saved AI schedules.
           </p>
         </div>
@@ -168,7 +168,7 @@ export function GoalsPage() {
           <Link
             to="/app/loop-ai"
             state={{ prompt: 'Create a 7-day study plan for Data Structures. I need to cover trees, graphs and heaps.' }}
-            className="px-4 py-2.5 rounded-xl bg-[#F5F1FA] border border-[#D6BFFF] text-sm font-semibold text-[#6941A5] hover:bg-[#EAE0FA] transition inline-flex items-center gap-1.5"
+            className="px-4 py-2.5 rounded-xl bg-[#F5F1FA] border border-[#D6BFFF] text-sm font-semibold text-[#6941A5] hover:bg-[#D6BFFF] transition inline-flex items-center gap-1.5"
           >
             <Sparkles className="w-4 h-4" /> AI Study Planner
           </Link>
@@ -195,7 +195,7 @@ export function GoalsPage() {
             className={`px-4 py-3 text-sm font-semibold border-b-2 transition -mb-px ${
               tab === t.key
                 ? 'border-[#6941A5] text-[#6941A5]'
-                : 'border-transparent text-[#6B5A87] hover:text-[#24143D]'
+                : 'border-transparent text-[#5A467A] hover:text-[#24143D]'
             }`}
           >
             {t.label}
@@ -204,7 +204,7 @@ export function GoalsPage() {
       </div>
 
       {loading ? (
-        <div className="h-64 rounded-2xl bg-[#EFE8FA] animate-pulse" />
+        <div className="h-64 rounded-2xl bg-[#D6BFFF] animate-pulse" />
       ) : tab === 'goals' ? (
         <div className="space-y-4">
           {/* Type filter pills */}
@@ -222,7 +222,7 @@ export function GoalsPage() {
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
                   filterType === f.key
                     ? 'bg-[#6941A5] text-white'
-                    : 'bg-white border border-[#E2D4F6] text-[#4E3B6E] hover:bg-[#F5F1FA]'
+                    : 'bg-white border border-[#E2D4F6] text-[#382451] hover:bg-[#F5F1FA]'
                 }`}
               >
                 {f.label}
@@ -234,7 +234,7 @@ export function GoalsPage() {
             <div className="ll-card p-10 text-center">
               <Target className="w-10 h-10 text-[#6941A5] mx-auto mb-3" />
               <p className="font-display font-bold text-lg text-[#24143D]">No goals in this view</p>
-              <p className="text-sm text-[#6B5A87] mt-1">
+              <p className="text-sm text-[#5A467A] mt-1">
                 Create a daily or weekly goal, or generate a study plan with Loop AI.
               </p>
             </div>
@@ -276,16 +276,16 @@ export function GoalsPage() {
                       >
                         {goal.priority}
                       </span>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EFE8FA] text-[#382451]">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#D6BFFF] text-[#382451]">
                         {goal.type === 'plan_task'
                           ? `Day ${goal.dayNumber || 1}`
                           : goal.type}
                       </span>
                     </div>
                     {goal.description && (
-                      <p className="text-xs text-[#6B5A87] mt-1">{goal.description}</p>
+                      <p className="text-xs text-[#5A467A] mt-1">{goal.description}</p>
                     )}
-                    <div className="flex flex-wrap items-center gap-3 mt-2 text-[11px] text-[#73638D]">
+                    <div className="flex flex-wrap items-center gap-3 mt-2 text-[11px] text-[#5A467A]">
                       <span className="inline-flex items-center gap-1">
                         <Clock className="w-3 h-3" /> {goal.durationMinutes || 30} min
                       </span>
@@ -304,7 +304,7 @@ export function GoalsPage() {
                     <button
                       type="button"
                       onClick={() => openEdit(goal)}
-                      className="p-1.5 rounded-lg text-[#6B5A87] hover:bg-[#F5F1FA]"
+                      className="p-1.5 rounded-lg text-[#5A467A] hover:bg-[#F5F1FA]"
                     >
                       <Edit3 className="w-4 h-4" />
                     </button>
@@ -325,7 +325,7 @@ export function GoalsPage() {
         <div className="ll-card p-10 text-center">
           <Sparkles className="w-10 h-10 text-[#6941A5] mx-auto mb-3" />
           <h3 className="font-display font-bold text-lg text-[#24143D]">No saved study plans yet</h3>
-          <p className="text-sm text-[#6B5A87] mt-1 max-w-md mx-auto">
+          <p className="text-sm text-[#5A467A] mt-1 max-w-md mx-auto">
             Ask Loop AI to craft a day-wise schedule for any subject and click Save Study Plan to track it right here.
           </p>
           <Link to="/app/loop-ai" className="mt-5 inline-flex items-center gap-2 ll-btn-primary px-5 py-2.5 text-sm">
@@ -336,16 +336,16 @@ export function GoalsPage() {
         <div className="space-y-5">
           {studyPlans.map((plan) => (
             <div key={plan._id} className="ll-card p-6">
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-[#EFE8FA]">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-[#D6BFFF]">
                 <div>
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EFE8FA] text-[#6941A5] text-xs font-bold">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D6BFFF] text-[#6941A5] text-xs font-bold">
                     {plan.subject} · {plan.durationDays} days
                   </span>
                   <h3 className="mt-2 font-display text-xl font-extrabold text-[#24143D]">
                     {plan.title}
                   </h3>
                   {plan.summary && (
-                    <p className="text-sm text-[#6B5A87] mt-1">{plan.summary}</p>
+                    <p className="text-sm text-[#5A467A] mt-1">{plan.summary}</p>
                   )}
                 </div>
                 <button
@@ -359,13 +359,13 @@ export function GoalsPage() {
               </div>
 
               <div className="mt-4">
-                <div className="flex justify-between text-xs font-semibold text-[#4E3B6E] mb-1.5">
+                <div className="flex justify-between text-xs font-semibold text-[#382451] mb-1.5">
                   <span>
                     Progress ({plan.completedTasks}/{plan.totalTasks} tasks)
                   </span>
                   <span>{plan.progress}%</span>
                 </div>
-                <div className="h-2 rounded-full bg-[#EFE8FA] overflow-hidden">
+                <div className="h-2 rounded-full bg-[#D6BFFF] overflow-hidden">
                   <div
                     className="h-full rounded-full bg-[#6941A5] transition-all duration-500"
                     style={{ width: `${plan.progress}%` }}
@@ -377,7 +377,7 @@ export function GoalsPage() {
                 {(plan.tasks || []).map((t) => (
                   <div
                     key={t._id}
-                    className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FAF8FD] border border-[#EFE8FA]"
+                    className="flex items-start gap-2.5 p-3 rounded-xl bg-[#F5F1FA] border border-[#D6BFFF]"
                   >
                     <button type="button" onClick={() => handleToggleGoal(t)} className="mt-0.5 shrink-0">
                       {t.isCompleted ? (
@@ -394,7 +394,7 @@ export function GoalsPage() {
                       >
                         Day {t.dayNumber}: {t.title}
                       </p>
-                      <p className="text-[11px] text-[#73638D] mt-0.5">
+                      <p className="text-[11px] text-[#5A467A] mt-0.5">
                         {t.durationMinutes} min · {t.taskKind}
                       </p>
                     </div>

@@ -64,15 +64,15 @@ export function DashboardPage() {
   if (loading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-36 rounded-2xl bg-[#EFE8FA]" />
+        <div className="h-36 rounded-2xl bg-[#D6BFFF]" />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-28 rounded-2xl bg-[#EFE8FA]" />
+            <div key={i} className="h-28 rounded-2xl bg-[#D6BFFF]" />
           ))}
         </div>
         <div className="grid lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 h-64 rounded-2xl bg-[#EFE8FA]" />
-          <div className="h-64 rounded-2xl bg-[#EFE8FA]" />
+          <div className="lg:col-span-2 h-64 rounded-2xl bg-[#D6BFFF]" />
+          <div className="h-64 rounded-2xl bg-[#D6BFFF]" />
         </div>
       </div>
     );
@@ -182,7 +182,7 @@ export function DashboardPage() {
         {statCards.map(({ label, value, sub, icon: Icon, accent }) => (
           <div key={label} className="ll-card p-5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[#6B5A87]">{label}</span>
+              <span className="text-xs font-semibold text-[#5A467A]">{label}</span>
               <span className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${accent}`}>
                 <Icon className="w-4.5 h-4.5" />
               </span>
@@ -190,7 +190,7 @@ export function DashboardPage() {
             <p className="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-[#24143D]">
               {value}
             </p>
-            <p className="mt-1 text-xs text-[#73638D]">{sub}</p>
+            <p className="mt-1 text-xs text-[#5A467A]">{sub}</p>
           </div>
         ))}
       </section>
@@ -202,7 +202,7 @@ export function DashboardPage() {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="font-display font-bold text-lg text-[#24143D]">Today’s Learning Goals</h2>
-              <p className="text-xs text-[#73638D]">Check off tasks to build your streak</p>
+              <p className="text-xs text-[#5A467A]">Check off tasks to build your streak</p>
             </div>
             <Link to="/app/goals" className="text-xs font-bold text-[#6941A5] hover:underline flex items-center gap-1">
               Manage <ArrowRight className="w-3.5 h-3.5" />
@@ -213,7 +213,7 @@ export function DashboardPage() {
             <div className="rounded-2xl bg-[#F5F1FA] p-6 text-center">
               <Target className="w-8 h-8 text-[#6941A5] mx-auto mb-2" />
               <p className="text-sm font-semibold text-[#24143D]">No daily goals yet</p>
-              <p className="text-xs text-[#6B5A87] mt-1">Add a goal or ask Loop AI to generate a study plan.</p>
+              <p className="text-xs text-[#5A467A] mt-1">Add a goal or ask Loop AI to generate a study plan.</p>
               <Link to="/app/goals" className="mt-4 inline-flex items-center gap-1.5 ll-btn-primary px-4 py-2 text-xs">
                 Create Goal
               </Link>
@@ -223,7 +223,7 @@ export function DashboardPage() {
               {todayGoals.map((goal) => (
                 <li
                   key={goal._id}
-                  className="flex items-start gap-3 p-3.5 rounded-xl bg-[#FAF8FD] border border-[#EFE8FA] hover:border-[#D6BFFF] transition"
+                  className="flex items-start gap-3 p-3.5 rounded-xl bg-[#F5F1FA] border border-[#D6BFFF] hover:border-[#D6BFFF] transition"
                 >
                   <button
                     type="button"
@@ -245,9 +245,9 @@ export function DashboardPage() {
                     >
                       {goal.title}
                     </p>
-                    <div className="flex flex-wrap items-center gap-2 mt-1 text-[11px] text-[#73638D]">
+                    <div className="flex flex-wrap items-center gap-2 mt-1 text-[11px] text-[#5A467A]">
                       {goal.topicTag && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#EFE8FA] text-[#6941A5] font-medium">
+                        <span className="px-2 py-0.5 rounded-full bg-[#D6BFFF] text-[#6941A5] font-medium">
                           {goal.topicTag}
                         </span>
                       )}
@@ -268,7 +268,7 @@ export function DashboardPage() {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h2 className="font-display font-bold text-lg text-[#24143D]">Weekly Consistency</h2>
-                <p className="text-xs text-[#6B5A87]">Active days over the last 7 days</p>
+                <p className="text-xs text-[#5A467A]">Active days over the last 7 days</p>
               </div>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-xs font-bold text-orange-600 border border-orange-100">
                 <Flame className="w-3.5 h-3.5" /> {stats.currentStreak || 0}
@@ -284,7 +284,7 @@ export function DashboardPage() {
                       ? 'bg-[#6941A5] border-[#6941A5] text-white shadow-sm'
                       : day.isToday
                       ? 'bg-white border-[#6941A5] text-[#24143D]'
-                      : 'bg-white/70 border-[#E2D4F6] text-[#6B5A87]'
+                      : 'bg-white/70 border-[#E2D4F6] text-[#5A467A]'
                   }`}
                 >
                   <span className="text-[10px] font-semibold uppercase">{day.label}</span>
@@ -306,7 +306,7 @@ export function DashboardPage() {
               </div>
               <div>
                 <p className="text-sm font-bold text-[#24143D]">Need a 7-day study plan?</p>
-                <p className="text-xs text-[#6B5A87]">Chat with Loop AI and save tasks directly.</p>
+                <p className="text-xs text-[#5A467A]">Chat with Loop AI and save tasks directly.</p>
               </div>
             </div>
             <ArrowRight className="w-4 h-4 text-[#6941A5] shrink-0" />
@@ -328,7 +328,7 @@ export function DashboardPage() {
             <div className="rounded-2xl bg-[#F5F1FA] p-6 text-center">
               <BookOpen className="w-8 h-8 text-[#6941A5] mx-auto mb-2" />
               <p className="text-sm font-semibold text-[#24143D]">Add your first subject</p>
-              <p className="text-xs text-[#6B5A87] mt-1">
+              <p className="text-xs text-[#5A467A] mt-1">
                 Organize courses like Data Structures, OS, DBMS, or Mathematics.
               </p>
               <Link to="/app/subjects" className="mt-4 inline-flex ll-btn-primary px-4 py-2 text-xs">
@@ -341,7 +341,7 @@ export function DashboardPage() {
                 <Link
                   key={sub._id}
                   to={`/app/subjects?active=${sub._id}`}
-                  className="p-4 rounded-2xl border border-[#EAE1F7] bg-[#FAF8FD] hover:border-[#6941A5] hover:bg-white transition"
+                  className="p-4 rounded-2xl border border-[#EAE1F7] bg-[#F5F1FA] hover:border-[#6941A5] hover:bg-white transition"
                 >
                   <div className="flex items-center gap-3">
                     <div
@@ -352,7 +352,7 @@ export function DashboardPage() {
                     </div>
                     <div className="min-w-0">
                       <h3 className="text-sm font-bold text-[#24143D] truncate">{sub.name}</h3>
-                      <p className="text-xs text-[#73638D]">
+                      <p className="text-xs text-[#5A467A]">
                         {sub.completedTopics}/{sub.totalTopics} topics completed
                       </p>
                     </div>
@@ -387,16 +387,16 @@ export function DashboardPage() {
             </Link>
           </div>
           {upcomingTasks.length === 0 ? (
-            <p className="text-sm text-[#73638D] py-8 text-center">
+            <p className="text-sm text-[#5A467A] py-8 text-center">
               All clear! No pending tasks right now.
             </p>
           ) : (
             <ul className="space-y-2.5">
               {upcomingTasks.map((task) => (
-                <li key={task._id} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FAF8FD] border border-[#EFE8FA]">
+                <li key={task._id} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#F5F1FA] border border-[#D6BFFF]">
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-[#24143D] truncate">{task.title}</p>
-                    <p className="text-[11px] text-[#73638D]">
+                    <p className="text-[11px] text-[#5A467A]">
                       {task.dueDate
                         ? `Due ${new Date(task.dueDate).toLocaleDateString()}`
                         : task.type === 'weekly'
@@ -410,7 +410,7 @@ export function DashboardPage() {
                         ? 'bg-rose-50 text-rose-600'
                         : task.priority === 'medium'
                         ? 'bg-amber-50 text-amber-700'
-                        : 'bg-[#EFE8FA] text-[#6941A5]'
+                        : 'bg-[#D6BFFF] text-[#6941A5]'
                     }`}
                   >
                     {task.priority}
@@ -429,7 +429,7 @@ export function DashboardPage() {
             Recently Completed Activities
           </h2>
           {recentActivities.length === 0 ? (
-            <p className="text-sm text-[#73638D] py-6 text-center">
+            <p className="text-sm text-[#5A467A] py-6 text-center">
               Complete a topic, goal, or quiz to see your learning timeline here.
             </p>
           ) : (

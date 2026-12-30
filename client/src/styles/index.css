@@ -22,25 +22,28 @@
   --ll-white: #FFFFFF;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  font-family: var(--font-sans);
-  background-color: #ffffff;
-  color: #24143D;
-  overflow-x: hidden;
-}
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #24143D;
+    overflow-x: hidden;
+  }
 
-h1, h2, h3, h4, .font-display {
-  font-family: var(--font-display);
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
 }
 
 /* Soft purple scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: #F5F1FA;
@@ -53,142 +56,240 @@ h1, h2, h3, h4, .font-display {
   background: #6941A5;
 }
 
-/* Reusable LearnLoop surface utilities */
-.ll-card {
-  background-color: #ffffff;
-  border: 1px solid #EAE1F7;
-  border-radius: 1rem;
-  box-shadow: 0 4px 20px -6px rgba(36, 20, 61, 0.08);
-}
+/* Component-layer surface utilities so Tailwind padding/width utilities ALWAYS win */
+@layer components {
+  .ll-card {
+    background-color: #FFFFFF;
+    border: 1px solid #EAE1F7;
+    border-radius: 1rem;
+    box-shadow: 0 2px 14px -4px rgba(36, 20, 61, 0.08);
+  }
 
-.ll-card-lavender {
-  background: linear-gradient(145deg, #F8F5FD 0%, #F1E9FC 100%);
-  border: 1px solid #E2D4F6;
-  border-radius: 1rem;
-}
+  .ll-card-muted {
+    background-color: #FAF7FE;
+    border: 1px solid #E5D9F8;
+    border-radius: 1rem;
+  }
 
-.ll-hero-gradient {
-  background: radial-gradient(circle at 80% 18%, rgba(105, 65, 165, 0.16), transparent 45%),
-              radial-gradient(circle at 15% 75%, rgba(214, 191, 255, 0.35), transparent 50%),
-              linear-gradient(180deg, #FFFFFF 0%, #F8F4FD 100%);
-}
+  .ll-card-lavender {
+    background: linear-gradient(145deg, #F8F5FD 0%, #F1E9FC 100%);
+    border: 1px solid #E2D4F6;
+    border-radius: 1rem;
+  }
 
-.ll-sidebar-gradient {
-  background: linear-gradient(180deg, #24143D 0%, #2D194B 55%, #382451 100%);
-}
+  .ll-hero-surface {
+    background:
+      radial-gradient(circle at 82% 16%, rgba(105, 65, 165, 0.14), transparent 44%),
+      radial-gradient(circle at 12% 80%, rgba(214, 191, 255, 0.34), transparent 48%),
+      linear-gradient(180deg, #FFFFFF 0%, #F8F4FD 100%);
+  }
 
-.ll-btn-primary {
-  background: linear-gradient(135deg, #6941A5 0%, #523087 100%);
-  color: #ffffff;
-  border-radius: 0.75rem;
-  font-weight: 600;
-  box-shadow: 0 6px 18px -6px rgba(105, 65, 165, 0.55);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
-}
-.ll-btn-primary:hover:not(:disabled) {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-  box-shadow: 0 10px 22px -8px rgba(105, 65, 165, 0.65);
-}
-.ll-btn-primary:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
+  .ll-sidebar-surface {
+    background-color: #24143D;
+    background-image: linear-gradient(180deg, #24143D 0%, #2D194B 58%, #382451 100%);
+  }
 
-.ll-input {
-  width: 100%;
-  border-radius: 0.75rem;
-  border: 1.5px solid #DFD4F0;
-  background-color: #FFFFFF;
-  color: #24143D;
-  padding: 0.6875rem 0.875rem;
-  font-size: 0.9375rem;
-  outline: none;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
-}
-.ll-input::placeholder {
-  color: #8C7CA6;
-}
-.ll-input:focus {
-  border-color: #6941A5;
-  box-shadow: 0 0 0 3px rgba(105, 65, 165, 0.14);
+  .ll-sidebar-gradient {
+    background-color: #24143D;
+    background-image: linear-gradient(180deg, #24143D 0%, #2D194B 58%, #382451 100%);
+  }
+
+  .ll-btn-primary {
+    background: linear-gradient(135deg, #6941A5 0%, #523087 100%);
+    color: #FFFFFF;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    box-shadow: 0 4px 14px -4px rgba(105, 65, 165, 0.5);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  }
+  .ll-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px -6px rgba(105, 65, 165, 0.62);
+  }
+  .ll-btn-primary:disabled {
+    opacity: 0.58;
+    cursor: not-allowed;
+  }
+
+  .ll-btn-accent {
+    background-color: #6941A5;
+    color: #FFFFFF;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    transition: background-color 0.16s ease;
+  }
+  .ll-btn-accent:hover:not(:disabled) {
+    background-color: #583490;
+  }
+
+  .ll-btn-secondary {
+    background-color: #FFFFFF;
+    color: #382451;
+    border: 1px solid #DFD4F0;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .ll-btn-secondary:hover:not(:disabled) {
+    background-color: #F5F1FA;
+    border-color: #C9B4EE;
+  }
+
+  .ll-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1.5px solid #DFD4F0;
+    background-color: #FFFFFF;
+    color: #24143D;
+    padding: 0.6rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ll-input::placeholder {
+    color: #8C7CA6;
+  }
+  .ll-input:focus {
+    border-color: #6941A5;
+    box-shadow: 0 0 0 3px rgba(105, 65, 165, 0.14);
+  }
+
+  /* Consistent cross-browser dropdown styling matching Dark Purple + White theme */
+  select.ll-input,
+  select {
+    color-scheme: light;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background-color: #FFFFFF;
+    color: #24143D;
+    cursor: pointer;
+    padding-right: 2.35rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236941A5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    background-size: 1rem 1rem;
+  }
+  select::-ms-expand {
+    display: none;
+  }
+  select.ll-input:hover:not(:disabled),
+  select:hover:not(:disabled) {
+    border-color: #6941A5;
+    background-color: #FAF8FD;
+  }
+  select.ll-input:focus,
+  select:focus {
+    border-color: #6941A5;
+    box-shadow: 0 0 0 3px rgba(105, 65, 165, 0.16);
+    outline: none;
+  }
+  select.ll-input:disabled,
+  select:disabled {
+    background-color: #F5F1FA;
+    color: #8C7CA6;
+    cursor: not-allowed;
+    opacity: 0.75;
+  }
+  select option {
+    background-color: #FFFFFF;
+    color: #24143D;
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+  }
+  select option:checked {
+    background-color: #EFE8FA;
+    color: #24143D;
+    font-weight: 600;
+  }
+
+  .ll-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
 }
 
 /* Lightweight Loop AI mascot animations */
 @keyframes ll-float {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-7px); }
+  50% { transform: translateY(-5px); }
 }
 @keyframes ll-blink {
   0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
-  48%, 98% { transform: scaleY(0.1); }
-}
-@keyframes ll-wave {
-  0%, 72%, 100% { transform: rotate(0deg); }
-  78% { transform: rotate(-22deg); }
-  84% { transform: rotate(10deg); }
-  90% { transform: rotate(-16deg); }
+  48%, 98% { transform: scaleY(0.12); }
 }
 @keyframes ll-sparkle {
-  0%, 100% { opacity: 0.25; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1.15); }
+  0%, 100% { opacity: 0.28; transform: scale(0.84); }
+  50% { opacity: 0.95; transform: scale(1.1); }
 }
 @keyframes ll-think-bob {
-  0%, 100% { transform: rotate(-2deg) translateY(0px); }
-  50% { transform: rotate(3deg) translateY(-5px); }
+  0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
+  50% { transform: rotate(2.5deg) translateY(-3px); }
 }
 @keyframes ll-dot-bounce {
-  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
-  40% { transform: translateY(-5px); opacity: 1; }
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-4px); opacity: 1; }
 }
 
 .ll-mascot-float {
-  animation: ll-float 3.8s ease-in-out infinite;
+  animation: ll-float 4.2s ease-in-out infinite;
 }
 .ll-mascot-think {
-  animation: ll-think-bob 1.9s ease-in-out infinite;
+  animation: ll-think-bob 2.1s ease-in-out infinite;
 }
 .ll-mascot-eye {
   transform-box: fill-box;
   transform-origin: center;
-  animation: ll-blink 4.8s ease-in-out infinite;
-}
-.ll-mascot-arm-wave {
-  transform-box: fill-box;
-  transform-origin: 18% 18%;
-  animation: ll-wave 5.2s ease-in-out infinite;
+  animation: ll-blink 5s ease-in-out infinite;
 }
 .ll-mascot-sparkle-1 {
   transform-box: fill-box;
   transform-origin: center;
-  animation: ll-sparkle 2.4s ease-in-out infinite;
+  animation: ll-sparkle 2.8s ease-in-out infinite;
 }
 .ll-mascot-sparkle-2 {
   transform-box: fill-box;
   transform-origin: center;
-  animation: ll-sparkle 2.4s ease-in-out 0.9s infinite;
+  animation: ll-sparkle 2.8s ease-in-out 1.2s infinite;
 }
-.ll-mascot-sparkle-3 {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ll-sparkle 2.4s ease-in-out 1.6s infinite;
-}
-
 .ll-typing-dot {
   animation: ll-dot-bounce 1.2s ease-in-out infinite;
 }
 .ll-typing-dot:nth-child(2) { animation-delay: 0.16s; }
 .ll-typing-dot:nth-child(3) { animation-delay: 0.32s; }
 
+/* Rich text editor content styling */
+.ll-rte-content:empty:before {
+  content: attr(data-placeholder);
+  color: #8C7CA6;
+  pointer-events: none;
+}
+.ll-rte-content h3 { font-size: 1.05rem; font-weight: 700; margin: 0.5rem 0 0.25rem; color: #24143D; }
+.ll-rte-content ul { list-style: disc; padding-left: 1.35rem; margin: 0.35rem 0; }
+.ll-rte-content ol { list-style: decimal; padding-left: 1.35rem; margin: 0.35rem 0; }
+.ll-rte-content pre, .ll-rte-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background-color: #F5F1FA;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+}
+.ll-rte-content pre { padding: 0.65rem 0.85rem; margin: 0.45rem 0; overflow-x: auto; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ll-mascot-float,
   .ll-mascot-think,
   .ll-mascot-eye,
-  .ll-mascot-arm-wave,
   .ll-mascot-sparkle-1,
   .ll-mascot-sparkle-2,
-  .ll-mascot-sparkle-3,
   .ll-typing-dot {
     animation: none !important;
   }
