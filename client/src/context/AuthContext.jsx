@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { api } from '../services/api';
+import { api, isPreviewActive } from '../services/api';
+import { PREVIEW_USER } from '../utils/previewData';
 
 const AuthContext = createContext(null);
 
@@ -8,18 +9,36 @@ function readStoredToken() {
 }
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [token, setToken] = useState(() => readStoredToken());
-  const [loading, setLoading] = useState(Boolean(readStoredToken()));
+  const [isPreviewMode, setIsPreviewMode] = useState(() => isPreviewActive());
+  const [user, setUser] = useState(() => (isPreviewActive() ? PREVIEW_USER : null));
+  const [token, setToken] = useState(() => (isPreviewActive() ? 'preview-only' : readStoredToken()));
+  const [loading, setLoading] = useState(() => (isPreviewActive() ? false : Boolean(readStoredToken())));
 
   const clearSession = useCallback(() => {
     localStorage.removeItem('ll_token');
     sessionStorage.removeItem('ll_token');
+    sessionStorage.removeItem('ll_preview');
+    setIsPreviewMode(false);
     setToken(null);
     setUser(null);
   }, []);
 
+  const enterPreviewMode = useCallback(() => {
+    sessionStorage.setItem('ll_preview', 'true');
+    setIsPreviewMode(true);
+    setToken('preview-only');
+    setUser(PREVIEW_USER);
+    setLoading(false);
+  }, []);
+
   const fetchMe = useCallback(async () => {
+    if (isPreviewActive()) {
+      setIsPreviewMode(true);
+      setToken('preview-only');
+      setUser(PREVIEW_USER);
+      setLoading(false);
+      return PREVIEW_USER;
+    }
     if (!readStoredToken()) {
       setLoading(false);
       return null;
@@ -41,12 +60,16 @@ export function AuthProvider({ children }) {
   }, [fetchMe]);
 
   useEffect(() => {
-    const handleUnauthorized = () => clearSession();
+    const handleUnauthorized = () => {
+      if (!isPreviewActive()) clearSession();
+    };
     window.addEventListener('ll:unauthorized', handleUnauthorized);
     return () => window.removeEventListener('ll:unauthorized', handleUnauthorized);
   }, [clearSession]);
 
   const storeToken = (newToken, remember = true) => {
+    sessionStorage.removeItem('ll_preview');
+    setIsPreviewMode(false);
     localStorage.removeItem('ll_token');
     sessionStorage.removeItem('ll_token');
     if (remember) {
@@ -79,6 +102,10 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
+    if (isPreviewActive()) {
+      clearSession();
+      return;
+    }
     try {
       await api.post('/auth/logout');
     } catch {
@@ -98,7 +125,9 @@ export function AuthProvider({ children }) {
         user,
         token,
         loading,
+        isPreviewMode,
         isAuthenticated: Boolean(user && token),
+        enterPreviewMode,
         login,
         register,
         logout,
