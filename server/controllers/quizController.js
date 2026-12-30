@@ -236,9 +236,8 @@ export const generateAIQuiz = asyncHandler(async (req, res) => {
   const difficulty = ['Easy', 'Medium', 'Hard'].includes(req.body.difficulty)
     ? req.body.difficulty
     : 'Medium';
-  const numQuestions = [5, 10, 15].includes(Number(req.body.numQuestions))
-    ? Number(req.body.numQuestions)
-    : 5;
+  const rawCount = Number(req.body.numQuestions);
+  const numQuestions = Number.isInteger(rawCount) ? Math.min(30, Math.max(1, rawCount)) : 5;
 
   if (!subject || !topic) {
     return res.status(400).json({
