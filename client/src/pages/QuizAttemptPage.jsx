@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Send } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -9,6 +9,7 @@ import { LoadingScreen } from '../components/LoadingScreen';
 
 export function QuizAttemptPage() {
   const { id } = useParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { refreshUser } = useAuth();
 
@@ -17,6 +18,8 @@ export function QuizAttemptPage() {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState({}); // questionId -> selectedIndex
   const [secondsElapsed, setSecondsElapsed] = useState(0);
+  const timerMinutes = Number(searchParams.get('timer')) || 0;
+  const totalLimitSec = timerMinutes > 0 ? timerMinutes * 60 : 0;
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const timerRef = useRef(null);
@@ -48,8 +51,9 @@ export function QuizAttemptPage() {
   const answeredCount = Object.keys(answers).length;
   const progressPct = Math.round(((currentIdx + 1) / total) * 100);
 
-  const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
-  const secs = String(secondsElapsed % 60).padStart(2, '0');
+  const displaySec = totalLimitSec > 0 ? Math.max(0, totalLimitSec - secondsElapsed) : secondsElapsed;
+  const mins = String(Math.floor(displaySec / 60)).padStart(2, '0');
+  const secs = String(displaySec % 60).padStart(2, '0');
 
   const selectOption = (oIdx) => {
     setAnswers((prev) => ({ ...prev, [question._id]: oIdx }));
@@ -97,7 +101,7 @@ export function QuizAttemptPage() {
           <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F5F1FA] text-[#382451] text-sm font-bold">
             <Clock className="w-4 h-4 text-[#6941A5]" /> {mins}:{secs}
           </div>
-          <span className="text-xs font-semibold text-[#6B5A87]">
+          <span className="text-xs font-semibold text-[#5A467A]">
             {answeredCount}/{total} answered
           </span>
         </div>
@@ -111,9 +115,9 @@ export function QuizAttemptPage() {
           </span>
           <span>{progressPct}%</span>
         </div>
-        <div className="h-2.5 rounded-full bg-[#EFE8FA] overflow-hidden">
+        <div className="h-2.5 rounded-full bg-[#D6BFFF] overflow-hidden">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#6941A5] to-[#9333EA] transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-[#6941A5] to-[#523087] transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -142,7 +146,7 @@ export function QuizAttemptPage() {
                 className={`w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 ${
                   isSelected
                     ? 'border-[#6941A5] bg-[#F5F1FA] text-[#24143D]'
-                    : 'border-[#EFE8FA] bg-white hover:border-[#D6BFFF] text-[#382451]'
+                    : 'border-[#D6BFFF] bg-white hover:border-[#D6BFFF] text-[#382451]'
                 }`}
               >
                 <span
@@ -183,7 +187,7 @@ export function QuizAttemptPage() {
                   ? 'bg-[#24143D] text-white'
                   : answers[q._id] !== undefined
                   ? 'bg-[#6941A5] text-white'
-                  : 'bg-[#EFE8FA] text-[#5A467A]'
+                  : 'bg-[#D6BFFF] text-[#5A467A]'
               }`}
             >
               {i + 1}
