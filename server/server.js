@@ -15,6 +15,8 @@ import subjectRoutes from './routes/subjectRoutes.js';
 import goalRoutes from './routes/goalRoutes.js';
 import studyPlanRoutes from './routes/studyPlanRoutes.js';
 import quizRoutes from './routes/quizRoutes.js';
+import assessmentRoutes from './routes/assessmentRoutes.js';
+import predictorRoutes from './routes/predictorRoutes.js';
 import aiRoutes from './routes/aiRoutes.js';
 import progressRoutes from './routes/progressRoutes.js';
 import achievementRoutes from './routes/achievementRoutes.js';
@@ -32,7 +34,13 @@ app.use(
 );
 app.use(
   cors({
-    origin: [env.clientUrl, 'http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: [
+      env.clientUrl,
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+      'http://localhost:5174',
+      'http://127.0.0.1:5174',
+    ],
     credentials: true,
   })
 );
@@ -64,6 +72,8 @@ app.use('/api/subjects', subjectRoutes);
 app.use('/api/goals', goalRoutes);
 app.use('/api/study-plans', studyPlanRoutes);
 app.use('/api/quizzes', quizRoutes);
+app.use('/api/assessments', assessmentRoutes);
+app.use('/api/predictor', predictorRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/progress', progressRoutes);
 app.use('/api/achievements', achievementRoutes);
