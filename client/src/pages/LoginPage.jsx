@@ -173,7 +173,7 @@ export function LoginPage() {
               }}
               className="w-full ll-btn-secondary py-2 text-xs"
             >
-              Explore UI in Visual Preview Mode (Demo Data)
+              Try Interactive Guest Demo (No Sign-Up Needed)
             </button>
           </div>
         </div>

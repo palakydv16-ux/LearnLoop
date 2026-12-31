@@ -40,7 +40,7 @@ const NAV_ITEMS = [
 ];
 
 export function AppLayout() {
-  const { user, logout, isPreviewMode } = useAuth();
+  const { user, logout, isPreviewMode, resetDemoMode, demoVersion } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -361,28 +361,54 @@ export function AppLayout() {
           </div>
         </header>
 
-        {/* Honest Preview Banner */}
+        {/* Interactive Guest Demo Mode Banner */}
         {isPreviewMode && (
-          <div className="bg-[#FDF8EE] border-b border-[#EBDAB0] px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5E4819]">
-            <span>
-              <strong>Visual Preview Mode (Read-Only):</strong> Displaying clearly labelled demo data. Connect MongoDB & Gemini API in <code>server/.env</code> for live persistence and AI evaluation.
-            </span>
-            <button
-              type="button"
-              onClick={async () => {
-                await logout();
-                navigate('/');
-              }}
-              className="font-semibold underline hover:text-[#24143D]"
-            >
-              Exit Preview
-            </button>
+          <div className="bg-[#F5F1FA] border-b border-[#D6BFFF] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs text-[#24143D]">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#6941A5] text-white font-bold text-[11px]">
+                Guest Demo Mode
+              </span>
+              <span className="text-[#382451]">
+                Interactive temporary session — changes stay in this browser and are isolated from registered accounts.
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm('Reset all Guest Demo changes back to default sample data?')) {
+                    resetDemoMode();
+                    toast.success('Guest demo reset to fresh sample data.');
+                  }
+                }}
+                className="px-3 py-1.5 rounded-lg border border-[#D6BFFF] bg-white hover:bg-[#EFE8FA] font-semibold text-[#382451] transition"
+              >
+                Reset Demo
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/register')}
+                className="ll-btn-primary px-3.5 py-1.5 text-xs"
+              >
+                Create Your Account
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  await logout();
+                  navigate('/');
+                }}
+                className="px-2 py-1 font-semibold text-[#5A467A] hover:text-[#24143D] underline"
+              >
+                Exit Demo
+              </button>
+            </div>
           </div>
         )}
 
         {/* Main Content */}
         <motion.main
-          key={location.pathname}
+          key={`${location.pathname}-${demoVersion}`}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18 }}

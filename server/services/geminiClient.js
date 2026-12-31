@@ -9,14 +9,19 @@ const VERIFIED_FALLBACK_MODELS = [
 ];
 
 const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
+const MODEL_COOLDOWN_MS = 2 * 60 * 1000;
+const modelCooldownUntil = new Map();
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 function getModelChain() {
-  const chain = [env.geminiModel, ...VERIFIED_FALLBACK_MODELS].filter(Boolean);
-  return [...new Set(chain)];
+  const unique = [...new Set([env.geminiModel, ...VERIFIED_FALLBACK_MODELS].filter(Boolean))];
+  const now = Date.now();
+  const ready = unique.filter((m) => (modelCooldownUntil.get(m) || 0) <= now);
+  // If every model is temporarily cooling down, still try the full chain rather than failing immediately
+  return ready.length > 0 ? ready : unique;
 }
 
 export function createGeminiConfigError() {
@@ -158,6 +163,7 @@ export async function callGemini({
           if (mIdx > 0 || attempt > 1) {
             console.log(`[Gemini] Succeeded via ${model} (attempt ${attempt})`);
           }
+          modelCooldownUntil.delete(model);
           return { text, modelUsed: model };
         }
 
@@ -177,7 +183,8 @@ export async function callGemini({
           throw authErr;
         }
         if (response.status === 404) {
-          // Model not available for this key — skip straight to next fallback model
+          // Model not available for this key — cool it down and skip straight to next fallback model
+          modelCooldownUntil.set(model, Date.now() + MODEL_COOLDOWN_MS);
           lastCategory = 'model_unavailable';
           break;
         }
@@ -190,6 +197,9 @@ export async function callGemini({
         if (attempt < retriesPerModel) {
           const backoff = 800 * Math.pow(2, attempt - 1) + Math.floor(Math.random() * 350);
           await sleep(backoff);
+        } else if (response.status === 429) {
+          // Avoid hammering a rate-limited model for 2 minutes on subsequent requests
+          modelCooldownUntil.set(model, Date.now() + MODEL_COOLDOWN_MS);
         }
       } catch (err) {
         clearTimeout(timer);

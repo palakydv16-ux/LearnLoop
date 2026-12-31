@@ -9,6 +9,7 @@ import { errorHandler, notFound } from './middleware/errorHandler.js';
 import { seedDatabase } from './utils/seed.js';
 
 import authRoutes from './routes/authRoutes.js';
+import guestRoutes from './routes/guestRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
 import subjectRoutes from './routes/subjectRoutes.js';
@@ -26,21 +27,28 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
+// Trust first reverse proxy (Render/Vercel) so express-rate-limit reads real client IPs
+app.set('trust proxy', 1);
+
 // Security & CORS
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
   })
 );
+const allowedOrigins = [
+  ...String(env.clientUrl || '')
+    .split(',')
+    .map((u) => u.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:5174',
+  'http://127.0.0.1:5174',
+];
 app.use(
   cors({
-    origin: [
-      env.clientUrl,
-      'http://localhost:5173',
-      'http://127.0.0.1:5173',
-      'http://localhost:5174',
-      'http://127.0.0.1:5174',
-    ],
+    origin: allowedOrigins,
     credentials: true,
   })
 );
@@ -66,6 +74,7 @@ app.get('/api/health', (_req, res) => {
 
 // Mount API routes
 app.use('/api/auth', authRoutes);
+app.use('/api/guest', guestRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/subjects', subjectRoutes);

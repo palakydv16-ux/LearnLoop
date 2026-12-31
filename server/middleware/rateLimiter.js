@@ -21,3 +21,15 @@ export const aiLimiter = rateLimit({
     message: 'Rate limit reached for Loop AI. Please wait a moment and try again.',
   },
 });
+
+export const guestAiLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  max: 15,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message:
+      'Guest Demo AI limit reached (15 requests per 10 minutes). Create a free account for full access!',
+  },
+});

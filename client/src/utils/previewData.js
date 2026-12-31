@@ -8,7 +8,7 @@ export const PREVIEW_USER = {
   id: 'preview-user',
   name: 'Demo Student',
   email: 'demo@learnloop.local',
-  bio: 'Preview profile — exploring LearnLoop before connecting MongoDB and Gemini AI.',
+  bio: 'Guest Demo profile — temporary session stored in your browser. Create an account to save progress permanently.',
   avatar: '',
   timezone: 'Asia/Kolkata',
   currentStreak: 5,
@@ -437,7 +437,7 @@ export const PREVIEW_CHATS = [
       {
         _id: 'm2',
         role: 'assistant',
-        content: '**[Visual Preview — Demo Response]** Here is how Loop AI displays an interactive day-wise study plan. Configure `GEMINI_API_KEY` and `MONGODB_URI` in `server/.env` to generate and save live plans.',
+        content: '**[Sample Study Plan]** Here is how Loop AI displays an interactive day-wise study plan. Ask Loop AI below to generate a live personalized plan and click **Save Study Plan** to add it to your Learning Goals.',
         planData: {
           title: '3-Day Data Structures Preview Plan',
           subject: 'Data Structures',

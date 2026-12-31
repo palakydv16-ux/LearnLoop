@@ -436,7 +436,7 @@ export function AssessmentsPage() {
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
           <span>
             {preview
-              ? 'Visual Preview Mode: Showing sample read-only assessments. Live Gemini question generation & rubric evaluation require GEMINI_API_KEY and MONGODB_URI in server/.env.'
+              ? 'Guest Demo Mode: Live Gemini question generation & evaluation require GEMINI_API_KEY on the server. Showing sample assessments in this session.'
               : 'Gemini API is not configured on the server yet. Add GEMINI_API_KEY in server/.env to generate and evaluate live assessments.'}
           </span>
         </div>

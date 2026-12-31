@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { api, isPreviewActive } from '../services/api';
-import { PREVIEW_USER } from '../utils/previewData';
+import { clearGuestState, getGuestUser, resetGuestState } from '../utils/guestStore';
 
 const AuthContext = createContext(null);
 
@@ -10,14 +10,15 @@ function readStoredToken() {
 
 export function AuthProvider({ children }) {
   const [isPreviewMode, setIsPreviewMode] = useState(() => isPreviewActive());
-  const [user, setUser] = useState(() => (isPreviewActive() ? PREVIEW_USER : null));
-  const [token, setToken] = useState(() => (isPreviewActive() ? 'preview-only' : readStoredToken()));
+  const [user, setUser] = useState(() => (isPreviewActive() ? getGuestUser() : null));
+  const [token, setToken] = useState(() => (isPreviewActive() ? 'guest-demo-session' : readStoredToken()));
   const [loading, setLoading] = useState(() => (isPreviewActive() ? false : Boolean(readStoredToken())));
+  const [demoVersion, setDemoVersion] = useState(0);
 
   const clearSession = useCallback(() => {
     localStorage.removeItem('ll_token');
     sessionStorage.removeItem('ll_token');
-    sessionStorage.removeItem('ll_preview');
+    clearGuestState();
     setIsPreviewMode(false);
     setToken(null);
     setUser(null);
@@ -25,19 +26,28 @@ export function AuthProvider({ children }) {
 
   const enterPreviewMode = useCallback(() => {
     sessionStorage.setItem('ll_preview', 'true');
+    const guestUser = getGuestUser();
     setIsPreviewMode(true);
-    setToken('preview-only');
-    setUser(PREVIEW_USER);
+    setToken('guest-demo-session');
+    setUser(guestUser);
     setLoading(false);
+  }, []);
+
+  const resetDemoMode = useCallback(() => {
+    const fresh = resetGuestState();
+    setUser(fresh.user);
+    setDemoVersion((v) => v + 1);
+    return fresh.user;
   }, []);
 
   const fetchMe = useCallback(async () => {
     if (isPreviewActive()) {
+      const guestUser = getGuestUser();
       setIsPreviewMode(true);
-      setToken('preview-only');
-      setUser(PREVIEW_USER);
+      setToken('guest-demo-session');
+      setUser(guestUser);
       setLoading(false);
-      return PREVIEW_USER;
+      return guestUser;
     }
     if (!readStoredToken()) {
       setLoading(false);
@@ -68,7 +78,7 @@ export function AuthProvider({ children }) {
   }, [clearSession]);
 
   const storeToken = (newToken, remember = true) => {
-    sessionStorage.removeItem('ll_preview');
+    clearGuestState();
     setIsPreviewMode(false);
     localStorage.removeItem('ll_token');
     sessionStorage.removeItem('ll_token');
@@ -126,8 +136,10 @@ export function AuthProvider({ children }) {
         token,
         loading,
         isPreviewMode,
+        demoVersion,
         isAuthenticated: Boolean(user && token),
         enterPreviewMode,
+        resetDemoMode,
         login,
         register,
         logout,
