@@ -19,6 +19,7 @@ import toast from 'react-hot-toast';
 import { api, getErrorMessage, isPreviewActive } from '../services/api';
 import { RichTextEditor } from '../components/RichTextEditor';
 import { CodeEditor } from '../components/CodeEditor';
+import { GuestSignupModal } from '../components/GuestSignupModal';
 
 const SUBJECT_FILTER_OPTIONS = [
   'All',
@@ -43,6 +44,11 @@ export function AssessmentsPage() {
 
   const [category, setCategory] = useState('mcq'); // 'mcq' | 'descriptive' | 'coding'
   const [aiConfigured, setAiConfigured] = useState(null);
+  const [signupModal, setSignupModal] = useState({ open: false, description: undefined });
+
+  const openSignupPrompt = (description) => {
+    setSignupModal({ open: true, description });
+  };
 
   // === MCQ PRACTICE ===
   const [quizzes, setQuizzes] = useState([]);
@@ -239,6 +245,12 @@ export function AssessmentsPage() {
 
   const handleGenerateDescriptive = async (e) => {
     e.preventDefault();
+    if (preview) {
+      openSignupPrompt(
+        'Create your free LearnLoop account to generate university-style descriptive assessments with rubric-based AI evaluation.'
+      );
+      return;
+    }
     if (!descConfig.subject.trim() || !descConfig.topic.trim()) {
       return toast.error('Subject and topic are required.');
     }
@@ -263,6 +275,12 @@ export function AssessmentsPage() {
 
   const handleSubmitDescriptive = async () => {
     if (!activeDesc) return;
+    if (preview) {
+      openSignupPrompt(
+        'Create your free LearnLoop account to submit typed or PDF answers for rubric-based AI grading and downloadable PDF reports.'
+      );
+      return;
+    }
     setSubmittingDesc(true);
     try {
       if (descSubMethod === 'pdf_upload') {
@@ -303,6 +321,12 @@ export function AssessmentsPage() {
 
   const handleGenerateCoding = async (e) => {
     e.preventDefault();
+    if (preview) {
+      openSignupPrompt(
+        'Create your free LearnLoop account to generate custom coding assessments and get detailed AI code reviews.'
+      );
+      return;
+    }
     if (!codingConfig.topic.trim()) return toast.error('Please enter a coding topic.');
     setGeneratingCoding(true);
     try {
@@ -329,6 +353,12 @@ export function AssessmentsPage() {
 
   const handleSubmitCoding = async () => {
     if (!activeCoding) return;
+    if (preview) {
+      openSignupPrompt(
+        'Create your free LearnLoop account to submit solutions for static AI code review, complexity analysis, and saved reports.'
+      );
+      return;
+    }
     setSubmittingCoding(true);
     try {
       const submissions = (activeCoding.codingQuestions || []).map((q) => ({
@@ -768,7 +798,7 @@ export function AssessmentsPage() {
         <div className="grid lg:grid-cols-12 gap-5 items-start">
           {/* Config + Saved list */}
           <div className="lg:col-span-4 space-y-4">
-            <form onSubmit={handleGenerateDescriptive} className="ll-card p-5 space-y-3.5">
+            <form onSubmit={handleGenerateDescriptive} noValidate={preview} className="ll-card p-5 space-y-3.5">
               <h2 className="font-display font-bold text-base text-[#24143D]">
                 Generate Descriptive Set
               </h2>
@@ -961,7 +991,7 @@ export function AssessmentsPage() {
       {category === 'coding' && (
         <div className="grid lg:grid-cols-12 gap-5 items-start">
           <div className="lg:col-span-4 space-y-4">
-            <form onSubmit={handleGenerateCoding} className="ll-card p-5 space-y-3.5">
+            <form onSubmit={handleGenerateCoding} noValidate={preview} className="ll-card p-5 space-y-3.5">
               <h2 className="font-display font-bold text-base text-[#24143D]">
                 Configure Coding Set
               </h2>
@@ -1155,6 +1185,12 @@ export function AssessmentsPage() {
           </div>
         </div>
       )}
+
+      <GuestSignupModal
+        open={signupModal.open}
+        onClose={() => setSignupModal((m) => ({ ...m, open: false }))}
+        description={signupModal.description}
+      />
     </div>
   );
 }

@@ -10,11 +10,13 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { api, getErrorMessage, isPreviewActive } from '../services/api';
+import { GuestSignupModal } from '../components/GuestSignupModal';
 
 export function AssessmentHistoryPage() {
   const [history, setHistory] = useState([]);
   const [filter, setFilter] = useState('all'); // 'all' | 'mcq' | 'descriptive' | 'coding'
   const [loading, setLoading] = useState(true);
+  const [signupModalOpen, setSignupModalOpen] = useState(false);
   const preview = isPreviewActive();
 
   useEffect(() => {
@@ -27,7 +29,7 @@ export function AssessmentHistoryPage() {
 
   const handleDownloadPdf = async (item) => {
     if (preview) {
-      toast.error('PDF report downloads require a live MongoDB submission. Connect server/.env to download real PDFs.');
+      setSignupModalOpen(true);
       return;
     }
     try {
@@ -231,6 +233,12 @@ export function AssessmentHistoryPage() {
           </div>
         )}
       </div>
+
+      <GuestSignupModal
+        open={signupModalOpen}
+        onClose={() => setSignupModalOpen(false)}
+        description="Create your free LearnLoop account to download detailed PDF evaluation reports and keep your assessment history saved permanently."
+      />
     </div>
   );
 }

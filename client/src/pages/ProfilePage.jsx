@@ -12,12 +12,15 @@ import {
   Trophy,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { api, getErrorMessage, resolveAssetUrl } from '../services/api';
+import { api, getErrorMessage, isPreviewActive, resolveAssetUrl } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { DynamicIcon } from '../components/DynamicIcon';
+import { GuestSignupModal } from '../components/GuestSignupModal';
 
 export function ProfilePage() {
   const { updateUserState, logout } = useAuth();
+  const preview = isPreviewActive();
+  const [signupModalOpen, setSignupModalOpen] = useState(false);
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
@@ -66,6 +69,11 @@ export function ProfilePage() {
   };
 
   const handlePhotoUpload = async (e) => {
+    if (preview) {
+      e.target.value = '';
+      setSignupModalOpen(true);
+      return;
+    }
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 2 * 1024 * 1024) {
@@ -124,7 +132,7 @@ export function ProfilePage() {
             )}
             <button
               type="button"
-              onClick={() => fileRef.current?.click()}
+              onClick={() => (preview ? setSignupModalOpen(true) : fileRef.current?.click())}
               disabled={uploading}
               className="absolute -bottom-2 -right-2 w-9 h-9 rounded-xl bg-white border border-[#D6BFFF] shadow-md flex items-center justify-center text-[#6941A5] hover:bg-[#F5F1FA]"
               title="Change profile photo"
@@ -294,6 +302,12 @@ export function ProfilePage() {
           <LogOut className="w-4 h-4" /> Log out
         </button>
       </div>
+
+      <GuestSignupModal
+        open={signupModalOpen}
+        onClose={() => setSignupModalOpen(false)}
+        description="Create your free LearnLoop account to upload a profile photo and save your learning identity permanently."
+      />
     </div>
   );
 }

@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { KeyRound, LogOut, ShieldCheck, User } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
-import { api, getErrorMessage } from '../services/api';
+import { api, getErrorMessage, isPreviewActive } from '../services/api';
+import { GuestSignupModal } from '../components/GuestSignupModal';
 
 const TIMEZONES = [
   'Asia/Kolkata',
@@ -17,6 +18,8 @@ const TIMEZONES = [
 
 export function SettingsPage() {
   const { user, updateUserState, logout } = useAuth();
+  const preview = isPreviewActive();
+  const [signupModalOpen, setSignupModalOpen] = useState(false);
 
   const [name, setName] = useState(user?.name || '');
   const [bio, setBio] = useState(user?.bio || '');
@@ -46,6 +49,10 @@ export function SettingsPage() {
 
   const handleChangePassword = async (e) => {
     e.preventDefault();
+    if (preview) {
+      setSignupModalOpen(true);
+      return;
+    }
     if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(pwForm.newPassword)) {
       toast.error('New password must be 8+ chars with uppercase, lowercase, and a number.');
       return;
@@ -155,7 +162,7 @@ export function SettingsPage() {
       </form>
 
       {/* Change Password */}
-      <form onSubmit={handleChangePassword} className="ll-card p-6 space-y-4">
+      <form onSubmit={handleChangePassword} noValidate={preview} className="ll-card p-6 space-y-4">
         <div className="flex items-center gap-2 text-[#24143D] font-display font-bold text-lg">
           <KeyRound className="w-5 h-5 text-[#6941A5]" /> Change Password
         </div>
@@ -224,6 +231,12 @@ export function SettingsPage() {
           <LogOut className="w-4 h-4" /> Log out
         </button>
       </div>
+
+      <GuestSignupModal
+        open={signupModalOpen}
+        onClose={() => setSignupModalOpen(false)}
+        description="Create your free LearnLoop account to manage passwords, login credentials, and account security."
+      />
     </div>
   );
 }

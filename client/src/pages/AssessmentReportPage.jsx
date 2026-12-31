@@ -4,11 +4,13 @@ import { ArrowLeft, Download, Info } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { api, getErrorMessage, isPreviewActive } from '../services/api';
 import { LoadingScreen } from '../components/LoadingScreen';
+import { GuestSignupModal } from '../components/GuestSignupModal';
 
 export function AssessmentReportPage() {
   const { id } = useParams();
   const [submission, setSubmission] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [signupModalOpen, setSignupModalOpen] = useState(false);
   const preview = isPreviewActive();
 
   useEffect(() => {
@@ -21,7 +23,7 @@ export function AssessmentReportPage() {
 
   const handleDownloadPdf = async () => {
     if (preview) {
-      toast.error('Connect MongoDB to download live generated PDF reports.');
+      setSignupModalOpen(true);
       return;
     }
     try {
@@ -181,6 +183,12 @@ export function AssessmentReportPage() {
           </div>
         ))}
       </div>
+
+      <GuestSignupModal
+        open={signupModalOpen}
+        onClose={() => setSignupModalOpen(false)}
+        description="Create your free LearnLoop account to download full PDF evaluation reports with marks, feedback, and model answers."
+      />
     </div>
   );
 }

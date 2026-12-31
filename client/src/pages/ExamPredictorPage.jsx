@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { api, getErrorMessage, isPreviewActive } from '../services/api';
+import { GuestSignupModal } from '../components/GuestSignupModal';
 
 const DOC_TYPES = [
   { value: 'auto', label: 'Auto-detect' },
@@ -102,6 +103,11 @@ export function ExamPredictorPage() {
   const [expandedIds, setExpandedIds] = useState({});
   const [editingQ, setEditingQ] = useState(null);
   const [editDraft, setEditDraft] = useState({ question: '', suggestedAnswer: '' });
+  const [signupModal, setSignupModal] = useState({ open: false, title: undefined, description: undefined });
+
+  const openSignupPrompt = (title, description) => {
+    setSignupModal({ open: true, title, description });
+  };
 
   const loadDocuments = async () => {
     try {
@@ -160,6 +166,13 @@ export function ExamPredictorPage() {
 
   const handleUpload = async (e) => {
     e.preventDefault();
+    if (preview) {
+      openSignupPrompt(
+        'Ready to unlock your learning potential?',
+        'Create your free LearnLoop account to upload study PDFs, extract page-referenced text, and generate exam questions.'
+      );
+      return;
+    }
     if (!uploadFiles.length) return toast.error('Select at least one PDF file.');
     setUploading(true);
     try {
@@ -182,6 +195,13 @@ export function ExamPredictorPage() {
   };
 
   const handleUpdateDocType = async (docId, docType) => {
+    if (preview) {
+      openSignupPrompt(
+        'Ready to unlock your learning potential?',
+        'Create your free LearnLoop account to upload, organize, and analyse your own study PDFs.'
+      );
+      return;
+    }
     try {
       await api.patch(`/predictor/documents/${docId}`, { docType });
       toast.success('Document type updated.');
@@ -192,6 +212,13 @@ export function ExamPredictorPage() {
   };
 
   const handleDeleteDoc = async (doc) => {
+    if (preview) {
+      openSignupPrompt(
+        'Ready to unlock your learning potential?',
+        'Create your free LearnLoop account to upload and manage your own study PDF library.'
+      );
+      return;
+    }
     if (!window.confirm(`Remove "${doc.originalName}"?`)) return;
     try {
       await api.delete(`/predictor/documents/${doc._id}`);
@@ -213,6 +240,13 @@ export function ExamPredictorPage() {
 
   const handleGenerate = async (e) => {
     e?.preventDefault();
+    if (preview) {
+      openSignupPrompt(
+        'Ready to unlock your learning potential?',
+        'Create your free LearnLoop account to generate personalized, evidence-based exam questions.'
+      );
+      return;
+    }
     if (!genForm.subject.trim()) return toast.error('Select or enter a subject.');
     if (!genForm.selectedDocIds.length) {
       return toast.error('Select at least one readable PDF document first.');
@@ -263,6 +297,13 @@ export function ExamPredictorPage() {
   };
 
   const handleDeleteSet = async (setId) => {
+    if (preview) {
+      openSignupPrompt(
+        'Ready to unlock your learning potential?',
+        'Create your free LearnLoop account to manage and delete saved question banks in the cloud.'
+      );
+      return;
+    }
     if (!window.confirm('Delete this saved question bank?')) return;
     try {
       await api.delete(`/predictor/sets/${setId}`);
@@ -276,7 +317,10 @@ export function ExamPredictorPage() {
   const handleExportPdf = async (mode) => {
     if (!activeSet) return;
     if (preview) {
-      toast.error('PDF export downloads require a live MongoDB session. Configure server/.env to generate downloadable PDFs.');
+      openSignupPrompt(
+        'Ready to unlock your learning potential?',
+        'Create your free LearnLoop account to export formatted question papers and suggested answers as downloadable PDFs.'
+      );
       return;
     }
     try {
@@ -531,7 +575,7 @@ export function ExamPredictorPage() {
 
       {/* ============ TAB 2: GENERATE QUESTIONS ============ */}
       {tab === 'generate' && (
-        <form onSubmit={handleGenerate} className="grid lg:grid-cols-12 gap-5 items-start">
+        <form onSubmit={handleGenerate} noValidate={preview} className="grid lg:grid-cols-12 gap-5 items-start">
           <div className="lg:col-span-7 ll-card p-6 space-y-4">
             <h2 className="font-display font-bold text-base text-[#24143D]">
               Generation Parameters
@@ -624,7 +668,7 @@ export function ExamPredictorPage() {
 
             <button
               type="submit"
-              disabled={generating || readyDocs.length === 0}
+              disabled={generating || (!preview && readyDocs.length === 0)}
               className="w-full ll-btn-primary py-3 text-sm inline-flex items-center justify-center gap-2"
             >
               <Sparkles className="w-4 h-4" />
@@ -965,6 +1009,13 @@ export function ExamPredictorPage() {
           </div>
         </div>
       )}
+
+      <GuestSignupModal
+        open={signupModal.open}
+        onClose={() => setSignupModal((m) => ({ ...m, open: false }))}
+        title={signupModal.title}
+        description={signupModal.description}
+      />
     </div>
   );
 }
